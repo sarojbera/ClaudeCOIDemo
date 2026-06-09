@@ -10,7 +10,7 @@ A full-stack web application for managing **Conflict of Interest (COI) disclosur
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
-- [Setup](#setup)
+- [Getting Started from Git](#getting-started-from-git)
 - [Running the Application](#running-the-application)
 - [Test Credentials](#test-credentials)
 - [Application Walkthrough](#application-walkthrough)
@@ -99,39 +99,95 @@ coi-disclosure-system/
 
 - **Node.js** v18 or higher — [Download](https://nodejs.org/)
 - **npm** v9 or higher (bundled with Node.js)
+- **Git** — [Download](https://git-scm.com/)
 
 Verify your installation:
 
 ```bash
 node --version
 npm --version
+git --version
 ```
 
 ---
 
-## Setup
+## Getting Started from Git
 
-Run these commands **once** to install dependencies and initialize the database:
+Follow these steps to clone the repository and get the application running from scratch.
+
+### 1. Clone the repository
 
 ```bash
-# 1. Install root dependencies
-npm install
+git clone https://github.com/sarojbera/ClaudeCOIDemo.git
+cd ClaudeCOIDemo
+```
 
-# 2. Install backend dependencies and set up the database
+### 2. Create the backend environment file
+
+The `.env` file is not committed to the repository for security reasons. Create it manually:
+
+```bash
+# From the project root
 cd backend
-npm install
-npx prisma generate
-npx prisma db push
-node seed.js
-cd ..
+```
 
-# 3. Install frontend dependencies
-cd frontend
-npm install
+Create a file named `.env` with the following content:
+
+```
+PORT=3001
+JWT_SECRET=coi-jwt-secret-2024-xk9m3p7qr
+```
+
+Then go back to the project root:
+
+```bash
 cd ..
 ```
 
-The seed script creates two test accounts and two sample disclosures automatically.
+### 3. Install all dependencies
+
+```bash
+# Root dependencies (concurrently)
+npm install
+
+# Backend dependencies
+cd backend && npm install && cd ..
+
+# Frontend dependencies
+cd frontend && npm install && cd ..
+```
+
+### 4. Set up the database
+
+```bash
+cd backend
+npx prisma generate
+npx prisma db push
+```
+
+Expected output:
+```
+SQLite database coi.db created at file:./coi.db
+Your database is now in sync with your Prisma schema.
+```
+
+### 5. Seed test data
+
+```bash
+node seed.js
+cd ..
+```
+
+Expected output:
+```
+✅ Seed complete!
+
+📋 Test Credentials:
+   Employee:  john.doe@example.com    /  password123
+   Legal:     legal.admin@example.com /  admin123
+```
+
+The application is now ready to run.
 
 ---
 
